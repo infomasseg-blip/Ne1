@@ -4377,7 +4377,9 @@ async def _periodic_cleanup():
 # ============================================================
 app = FastAPI(title="Shopify Checker v4.1")
 
-
+@app.get("/", include_in_schema=False)
+async def root():
+    return {"status": "ok", "service": "API"}
 @app.get("/shopify")
 async def shopify_checker(
     site: str = Query(...),
